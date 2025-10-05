@@ -1,0 +1,58 @@
+{% extends "layout/main.html" %}
+
+{% block title %}
+    Cart | Shopzy
+{% endblock title %}
+
+{% block content %}
+<section class="bg-light py-4 my-2" style="min-height:500px">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-3">Cart</h4>
+                <hr style="border-color: #b8bfc2;">
+            </div>
+            <table>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Remove</th>
+                </tr>
+                {% for item in cart %}
+                <tr>
+                    <td><img src="{{item.product.product_image.url}}" alt="{{item.product.name}}" height="75px"></td>
+                    <td>{{item.product.name}}</td>
+                    <td>&#8377; {{item.product.selling_price}}</td>
+                    <td>{{item.quantity}}</td>
+                    <td class="amount">{{item.total_price | stringformat:'d' }}</td>
+                    <td>
+                        <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger btn-sm">
+                            <i class="fa fa-trash"></i> Remove
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2"><b>Total Amount</b></td>
+                    <td id="totalAmount">Rs. </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+<script>
+    const nodes = document.querySelectorAll('.amount');
+    const arr = Array.from(nodes);
+    console.log(arr);
+    const result = arr.reduce((acc, cur) => {
+        return acc += Number(cur.textContent)
+    },0)
+    document.getElementById('totalAmount').innerHTML = '&#8377; ' + result + '/-'
+</script>
+
+{% endblock content %}

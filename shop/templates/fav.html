@@ -1,0 +1,39 @@
+{% extends "layout/main.html" %}
+
+{% block title %}
+    Cart | Shopzy
+{% endblock title %}
+
+{% block content %}
+<section class="bg-light py-4 my-2" style="min-height:500px">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-3">Wishlist</h4>
+                <hr style="border-color: #b8bfc2;">
+            </div>
+            <table class="col-12">
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Remove</th>
+                </tr>
+                {% for item in fav %}
+                <tr>
+                    <td><img src="{{item.product.product_image.url}}" alt="{{item.product.name}}" height="75px"></td>
+                    <td>{{item.product.name}}</td>
+                    <td>&#8377; {{item.product.selling_price}}</td>
+                    <td>
+                        <a href="{% url 'remove_from_fav' item.id %}" class="btn btn-danger btn-sm">
+                            <i class="fa fa-trash"></i> Remove
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

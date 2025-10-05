@@ -1,0 +1,73 @@
+{% extends "layout/main.html" %}
+
+{% block title %}
+    Product Details | Shopzy
+{% endblock title %}
+
+{% block content %}
+<section class="bg-light py-4 my-2" >
+    <div class="container">
+        <div class="row m-auto productDetail">
+            <div class="col-12">
+                <h4 class="mb-3"> {{product.name}} </h4>
+                <hr style="border-color;$b8bfc2">
+                <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                      <li class="breadcrumb-item"><a href="{% url 'categories' %}">Categories</a></li>
+                      <li class="breadcrumb-item"><a href="{% url 'categories' product.category %}">{{product.category}}</a></li>
+                      <li class="breadcrumb-item active" aria-current="page">{{product.name}}</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="col-lg-4 col-md-5 col-sm-12 my-3 detailCard d-flex justify-content-center align-items-center">
+                {% if product.trending %}
+                    <p class="topDeal badge bg-danger position-absolute">HOT DEAL</p>
+                {% endif %}
+                <img src="{{product.product_image.url}}" class="img-fluid rounded shadow" alt="{{product.name}}">
+            </div>
+
+            <div class="col-lg-8 col-md-7 col-sm-12 my-3">
+                <h5 class="text-success">{{product.name}}</h5>
+                <p class="text-muted">{{product.seller}}</p>
+                <p>{{product.description}}</p>
+    
+                <div class="d-flex">
+                    <h5 class="my-2">
+                        Price: <span class="text-success">&#8377; {{product.selling_price | stringformat:'d' }}/-</span>
+                    </h5>
+                    <p class="m-2 mb-0 mr-0 text-muted"><s>{{product.original_price | stringformat:'d' }}</s></p>
+                </div>
+    
+                <div class="my-3">
+                    {% if product.quantity < 1 %}
+                        <p class="text-danger"><b>Out of stock!</b></p>
+                        <button type="button" class="btn btn-primary btn-sm disabled"><i class="fa fa-cart-shopping"></i> Add to cart</button>
+                    {% else %}
+                        <input type="hidden" value="{{product.id}}" id="p_id" />
+                        {% csrf_token %}
+                        <div class="input-group my-3" style="width:120px">
+                            <button class="input-group-text bg-success text-light" id="sub">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <input type="text" value="1" name="quantity" id="quan" class="form-control text-center">
+                            <button class="input-group-text bg-success text-light" id="add">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                        {% if product.quantity < 10 and product.quantity >= 1 %}
+                            <p class="text-warning font-weight-bold">Hurry!, Only {{product.quantity}} left</p>
+                        {% endif %}
+                        <button type="button" class="btn btn-primary" id="cartBtn"><i class="fa fa-cart-shopping"></i> Add to cart</button>
+                    {% endif %}
+                    <button type="button" class="btn btn-danger" id="favBtn"><i class="fa fa-heart"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% load static %}
+<script src="{% static "js/script.js" %}"></script>
+
+{% endblock content %}

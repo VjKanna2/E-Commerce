@@ -1,0 +1,68 @@
+{% extends "layout/main.html" %}
+
+{% block title %}
+    Register | Shopzy
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-3 mb-5" style="min-height:500px">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <h2 class="mb-3">New User Registration</h2>
+            <hr style="border-color: #b8bfc2;">
+            {% include "includes/message.html" %}
+        </div>
+    </div>
+    <section class="py-4 my-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            {{form.username}}
+                        </div>
+                        <div class="mb-4">
+                            {{form.email}}
+                        </div>
+                        <div class="mb-4">
+                            {{form.password1}}
+                        </div>
+                        <div class="mb-4">
+                            {{form.password2}}
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                    <p class="mt-3">
+                      Already a user? <a href="{% url 'login' %}">Sign in</a>
+                    </p>
+                </div>
+                <div class="col-sm-6">
+                    {% if form.errors.username %}
+                        <label class="text-danger d-block">
+                            {{ form.errors.username }}
+                        </label>
+                    {% endif %}
+                    {% if form.errors.email %}
+                        <label class="text-danger d-block">
+                            {{ form.errors.email }}
+                        </label>
+                    {% endif %}
+                    {% if form.errors.password1 %}
+                        <label class="text-danger d-block">
+                            {{ form.errors.password1 }}
+                        </label>
+                    {% endif %}
+                    {% if form.errors.password2 %}
+                        <label class="text-danger d-block">
+                            {{ form.errors.password2 }}
+                        </label>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,42 @@
+<header class="navbar navbar-expand-md">
+    <div class="container">
+        <a class="navbar-brand p-2" href="/">
+            {% load static %}
+            <img class="w-75" src="{% static 'Images/shopzy.png' %}"/>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url "home" %}"><p class="h5"><i class="fa fa-home"></i> Home</p></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url "categories" %}"><p class="h5"><i class="fa fa-cubes"></i> Categories</p></a>
+                </li>
+                {% if request.user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url "home" %}"><p class="h5"><i class="fa fa-user"></i> {{request.user}}</p></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url "logout" %}"><p class="h5"><i class="fa fa-sign-in"></i> Logout</p></a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url "register" %}"><p class="h5"><i class="fa fa-user"></i> Register</p></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url "login" %}"><p class="h5"><i class="fa fa-sign-in"></i> Login</p></a>
+                    </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url "cart" %}"><p class="h5"><i class="fa fa-shopping-cart"></i> Cart</p></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url "fav" %}"><p class="h5"><i class="fa fa-heart"></i> Wishlist</p></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</header>
